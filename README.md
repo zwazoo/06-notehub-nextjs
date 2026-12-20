@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NoteHub
+
+A simple and efficient application for managing personal notes. NoteHub provides a clean interface for writing, browsing, and organizing notes, with keyword search and a detail view for every note.
+
+## Features
+
+- Browse a paginated list of notes
+- Search notes by keyword (debounced)
+- Create new notes with validation
+- Delete notes
+- View full details of a single note on a dedicated page
+- Server-side rendering with prefetching and cache hydration via TanStack Query
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) (App Router) + React 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [TanStack Query](https://tanstack.com/query) for data fetching and caching
+- [Axios](https://axios-http.com/) for HTTP requests
+- [Formik](https://formik.org/) + [Yup](https://github.com/jquense/yup) for forms and validation
+- CSS Modules for styling
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file in the project root based on `.env.example` and set your API token:
+
+```bash
+NEXT_PUBLIC_NOTEHUB_TOKEN=your_token_here
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — start the development server
+- `npm run build` — create a production build
+- `npm run start` — run the production build
+- `npm run lint` — run ESLint
+- `npm run format` — format the code with Prettier
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+- `/` — home page with general information about the app
+- `/notes` — list of notes with search and creation
+- `/notes/[id]` — details of a single note
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app is ready to deploy on [Vercel](https://vercel.com/new). See the [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying) for details.
